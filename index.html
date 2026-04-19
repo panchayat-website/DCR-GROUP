@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DCR GROUP</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+html { scroll-behavior:smooth; }
+body {
+  margin:0;
+  font-family:'Poppins', sans-serif;
+  background:#020617;
+  color:#e2e8f0;
+}
+
+/* Hero */
+header {
+  background: radial-gradient(circle at top,#0ea5e9,#020617);
+  padding:120px 20px;
+  text-align:center;
+}
+header h1 {
+  font-family:'Orbitron', sans-serif;
+  font-size:52px;
+  color:#38bdf8;
+  letter-spacing:2px;
+}
+header p { opacity:0.8; font-size:18px; }
+
+.btn {
+  display:inline-block;
+  margin:10px;
+  padding:12px 30px;
+  border-radius:30px;
+  background:linear-gradient(90deg,#0ea5e9,#22d3ee);
+  color:#000;
+  text-decoration:none;
+  font-weight:600;
+  transition:0.3s;
+}
+.btn:hover { transform:scale(1.08); box-shadow:0 0 20px #0ea5e9; }
+
+.call-btn { background:linear-gradient(90deg,#22c55e,#4ade80); }
+
+section {
+  padding:80px 20px;
+  max-width:1100px;
+  margin:auto;
+}
+
+h2 {
+  text-align:center;
+  font-family:'Orbitron';
+  color:#38bdf8;
+  margin-bottom:30px;
+}
+
+/* Cards futuristic */
+.services, .features {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:25px;
+}
+
+.card {
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(56,189,248,0.2);
+  padding:25px;
+  border-radius:15px;
+  backdrop-filter:blur(10px);
+  transition:0.3s;
+  opacity:0;
+  transform:translateY(40px);
+}
+
+.card:hover {
+  transform:translateY(-10px) scale(1.03);
+  box-shadow:0 0 25px rgba(56,189,248,0.4);
+}
+
+.fade-in {
+  opacity:1 !important;
+  transform:translateY(0) !important;
+  transition:all 0.8s ease;
+}
+
+footer {
+  text-align:center;
+  padding:30px;
+  border-top:1px solid rgba(255,255,255,0.1);
+}
+
+/* WhatsApp */
+.whatsapp {
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#25D366;
+  padding:15px 18px;
+  border-radius:50%;
+  color:#fff;
+  font-size:22px;
+}
+
+</style>
+
+</head>
+<body>
+
+<header>
+<h1>DCR GROUP</h1>
+<p>Future-Ready Business Partner | Est. 2024</p>
+<a href="#contact" class="btn">Contact</a>
+<a href="tel:+919508903619" class="btn call-btn">Call Now</a>
+</header>
+
+<section>
+<h2>About Us</h2>
+<p style="text-align:center; max-width:700px; margin:auto;">
+DCR GROUP is a next-generation business company. Aadi Tech Hub is part of our ecosystem, delivering futuristic technology solutions alongside business services.
+</p>
+</section>
+
+<section>
+<h2>Services</h2>
+<div class="services">
+<div class="card">AI Business Consulting</div>
+<div class="card">Digital Project Systems</div>
+<div class="card">Growth Marketing</div>
+<div class="card">Client Automation</div>
+<div class="card">Strategy Engineering</div>
+</div>
+</section>
+
+<section>
+<h2>Why Us</h2>
+<div class="features">
+<div class="card">Future Design</div>
+<div class="card">Trusted Systems</div>
+<div class="card">Premium Output</div>
+<div class="card">Pro-Level Execution</div>
+</div>
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+<p style="text-align:center;">📧 info@dcrgroup.com</p>
+<p style="text-align:center;">📞 +91-9508903619</p>
+<a href="tel:+919508903619" class="btn call-btn">Tap to Call</a>
+</section>
+
+<footer>
+<p>© 2024 DCR GROUP | Future Driven Company</p>
+</footer>
+
+<a href="https://wa.me/919508903619" class="whatsapp">💬</a>
+
+<script>
+const cards=document.querySelectorAll('.card');
+const observer=new IntersectionObserver(entries=>{
+ entries.forEach(entry=>{
+  if(entry.isIntersecting){entry.target.classList.add('fade-in');}
+ });
+},{threshold:0.2});
+cards.forEach(c=>observer.observe(c));
+</script>
+
+</body>
+</html>
